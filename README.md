@@ -1,3 +1,17 @@
+# Ismael Dan Lele Architectes
+
+## Démarrer Payload en développement
+
+1. Exécuter `npm ci` avec Node.js 26.15.0 et npm 11.21.3.
+2. Démarrer PostgreSQL depuis le gestionnaire de services Windows ou la console de l’hébergeur. Préparer une base de développement vide et un rôle autorisé à créer les tables dans son schéma. Payload ne crée pas la base. En développement, il peut synchroniser automatiquement le schéma. Ne jamais utiliser une base de production pour ce démarrage.
+3. Copier `.env.example` dans `.env` si ce dernier n’existe pas. Renseigner `DATABASE_URL` avec l’URI fournie par PostgreSQL, en encodant les caractères réservés du mot de passe. Respecter les options TLS de l’hébergeur.
+4. Exécuter `node -p "require('node:crypto').randomBytes(32).toString('hex')"` et conserver le résultat uniquement dans `PAYLOAD_SECRET` du fichier local. Les deux valeurs privées sont nécessaires pour initialiser Payload.
+5. Exécuter `npm run dev`. Sur une instance privée, ouvrir http://localhost:3000/admin et créer le premier compte avant toute exposition publique. Vérifier la déconnexion et la reconnexion.
+
+La page initiale reste sur `/`. Le futur frontend utilisera la Local API côté serveur, avec `overrideAccess: false` pour les lectures publiques. Les routes REST de Payload sont sous `/api`. GraphQL est désactivé. Après un changement de configuration, utiliser le support TypeScript natif de Node.js 26 avec `npx payload --disable-transpile generate:importmap` et `npx payload --disable-transpile generate:types`.
+
+## Documentation du projet initial
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
